@@ -1,0 +1,26 @@
+<div class="auth-container">
+    <h2>Connexion</h2>
+    
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        
+        <div class="form-group">
+            <label>ID 1Xbet:</label>
+            <input type="text" formControlName="xbet_id" class="form-control" placeholder="Votre identifiant joueur">
+        </div>
+        <div class="form-group">
+            <label>Mot de passe:</label>
+            <input type="password" formControlName="password" class="form-control">
+        </div>
+
+        <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+        <button type="submit" [disabled]="loginForm.invalid || loading" class="btn btn-primary btn-full-width">
+            <span *ngIf="!loading">Se Connecter</span>
+            <span *ngIf="loading">Connexion...</span>
+        </button>
+    </form>
+    
+    <p class="mt-3">
+        Pas encore de compte ? <a [routerLink]="['/register']">Créez-en un ici.</a>
+    </p>
+</div>

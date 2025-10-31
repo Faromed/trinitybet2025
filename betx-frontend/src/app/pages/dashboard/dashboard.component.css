@@ -1,0 +1,31 @@
+/* src/app/pages/dashboard/dashboard.component.css */
+
+.actions-grid {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.actions-grid .btn {
+    flex-grow: 1;
+}
+
+.user-info {
+    padding: 15px;
+    background-color: #e9ecef;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+}
+
+.user-info strong {
+    font-weight: 600;
+}
+
+.link-more {
+    display: block;
+    text-align: center;
+    color: var(--primary-color);
+    margin-top: 10px;
+    text-decoration: none;
+    font-weight: 600;
+}

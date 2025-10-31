@@ -1,0 +1,47 @@
+<div class="status-container">
+  
+  <ng-container [ngSwitch]="paymentStatus">
+
+    <div *ngSwitchCase="'approved'" class="status-box approved">
+      <img src="assets/success-icon.svg" alt="Success Icon" class="status-icon">
+      <h2>Paiement Réussi !</h2>
+      <p>
+        Votre paiement a été **approuvé** par FedaPay. 
+        Le crédit sur votre compte 1XBet sera effectué sous peu.
+      </p>
+      <p class="note">
+        Statut de la transaction: **Approuvé** | Réf. locale: {{ transactionId || 'N/A' }}
+      </p>
+      <a [routerLink]="['/dashboard']" class="btn btn-primary">Retour au Tableau de Bord</a>
+    </div>
+
+    <div *ngSwitchCase="'canceled'" class="status-box canceled">
+      <img src="assets/error-icon.svg" alt="Error Icon" class="status-icon">
+      <h2>Paiement Non Validé</h2>
+      <p>
+        La transaction a été **annulée** ou **refusée** par votre opérateur de paiement.
+        Aucun montant n'a été débité.
+      </p>
+      <p class="note">Veuillez réessayer en vérifiant vos informations de paiement.</p>
+      <a [routerLink]="['/deposit']" class="btn btn-secondary">Réessayer un Dépôt</a>
+    </div>
+
+    <div *ngSwitchCase="'error'" class="status-box error">
+      <img src="assets/warning-icon.svg" alt="Warning Icon" class="status-icon">
+      <h2>Statut Inconnu</h2>
+      <p>
+        Nous n'avons pas pu déterminer le statut de votre paiement. 
+        Veuillez consulter votre relevé bancaire ou contacter le support si vous avez été débité.
+      </p>
+      <a [routerLink]="['/support']" class="btn btn-secondary">Contacter le Support</a>
+    </div>
+    
+    <div *ngSwitchCase="'loading'" class="status-box loading">
+      <img src="assets/loading-icon.svg" alt="Loading Icon" class="status-icon spinning">
+      <h2>Vérification en cours...</h2>
+      <p>Traitement du statut de votre paiement FedaPay. Un instant s'il vous plaît.</p>
+    </div>
+
+  </ng-container>
+
+</div>

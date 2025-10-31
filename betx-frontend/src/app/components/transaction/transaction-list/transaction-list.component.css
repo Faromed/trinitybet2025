@@ -1,0 +1,84 @@
+/* src/app/components/transaction/transaction-list/transaction-list.component.css */
+
+.transaction-list {
+    list-style: none;
+    padding: 0;
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.transaction-item:last-child {
+    border-bottom: none;
+}
+
+.transaction-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.transaction-type {
+    font-weight: bold;
+    font-size: 0.9em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    text-align: left;
+    width: fit-content;
+}
+
+.deposit {
+    background-color: #d4edda; /* Vert clair */
+    color: var(--success-color);
+}
+
+.withdrawal {
+    background-color: #f8d7da; /* Rouge clair */
+    color: var(--danger-color);
+}
+
+.transaction-amount {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.transaction-details {
+    text-align: right;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.status-pending {
+    background-color: var(--warning-color);
+    color: #856404;
+}
+
+.status-completed {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.status-cancelled, .status-failed {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.date-time {
+    display: block;
+    font-size: 0.8em;
+    color: var(--secondary-color);
+}

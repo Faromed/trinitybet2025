@@ -1,0 +1,36 @@
+<div class="modal-content">
+  <h3>Dépôt d'Argent</h3>
+  
+  <form [formGroup]="depositForm" (ngSubmit)="onSubmit()">
+    
+    <div class="form-group">
+      <label for="amount">Montant (XOF):</label>
+      <input type="number" id="amount" formControlName="amount" class="form-control">
+      <div *ngIf="depositForm.get('amount')?.invalid && (depositForm.get('amount')?.dirty || depositForm.get('amount')?.touched)" class="error-message">
+        Le montant est requis et doit être au moins 100.
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="target_xbet_id">ID 1Xbet à recharger:</label>
+      <input type="text" id="target_xbet_id" formControlName="target_xbet_id" class="form-control">
+      </div>
+
+    <div class="form-group">
+      <label for="deposit_type">Méthode:</label>
+      <select id="deposit_type" formControlName="deposit_type" class="form-control">
+        <option value="auto">Automatique (Fedapay)</option>
+        <option value="manual">Manuel (Vérification Admin)</option>
+      </select>
+    </div>
+    
+    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+
+    <button type="submit" [disabled]="depositForm.invalid || loading" class="btn btn-primary">
+      <span *ngIf="!loading">Procéder au Dépôt</span>
+      <span *ngIf="loading">Chargement...</span>
+    </button>
+    <button type="button" (click)="close.emit()" class="btn btn-light">Annuler</button>
+  </form>
+</div>

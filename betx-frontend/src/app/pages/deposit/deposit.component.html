@@ -1,0 +1,38 @@
+<div class="deposit-container">
+  <h2>Effectuer un Dépôt 💰</h2>
+  <p>Votre dépôt sera crédité sur votre compte 1XBet après validation du paiement par FedaPay.</p>
+
+  <form [formGroup]="depositForm" (ngSubmit)="onSubmit()" class="deposit-form">
+    
+    <div class="form-group">
+      <label for="amount">Montant (XOF) :</label>
+      <input id="amount" type="number" formControlName="amount" placeholder="Minimum 100 XOF">
+      <div *ngIf="depositForm.get('amount')?.invalid && depositForm.get('amount')?.touched" class="error-message">
+        Le montant est requis et doit être au moins 100.
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="target_xbet_id">ID Compte 1XBet :</label>
+      <input id="target_xbet_id" type="text" formControlName="target_xbet_id" placeholder="Ex: 567890">
+      <div *ngIf="depositForm.get('target_xbet_id')?.invalid && depositForm.get('target_xbet_id')?.touched" class="error-message">
+        L'ID 1XBet est requis.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="method">Méthode de Paiement :</label>
+      <select id="method" formControlName="method">
+        <option *ngFor="let method of paymentMethods" [value]="method">
+          {{ method | uppercase }}
+        </option>
+      </select>
+    </div>
+
+    <button type="submit" [disabled]="depositForm.invalid || isLoading">
+      <span *ngIf="!isLoading">Payer via FedaPay</span>
+      <span *ngIf="isLoading">Initialisation en cours...</span>
+    </button>
+    
+  </form>
+</div>

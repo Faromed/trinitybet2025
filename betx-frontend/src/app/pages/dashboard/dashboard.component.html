@@ -1,0 +1,24 @@
+<div class="app-container">
+  <h2>👋 Bienvenue, {{ user?.firstname }}</h2>
+  <p><strong>ID 1Xbet:</strong> {{ user?.xbet_id }}</p>
+
+  <div class="actions-grid">
+    <button (click)="openDepositModal()" class="btn btn-primary">💰 Déposer</button>
+    <button (click)="openWithdrawalModal()" class="btn btn-secondary">💸 Retirer</button>
+  </div>
+  
+  <hr>
+
+  <h3>Historique Récent</h3>
+  <app-transaction-list [limit]="5"></app-transaction-list> 
+  
+  <button (click)="onLogout()" class="btn btn-danger mt-4">Déconnexion</button>
+</div>
+
+<div *ngIf="showDepositModal" class="modal-overlay">
+  <app-deposit-form (close)="closeDepositModal()"></app-deposit-form>
+</div>
+
+<div *ngIf="showWithdrawalModal" class="modal-overlay">
+  <app-withdrawal-form (close)="closeWithdrawalModal()"></app-withdrawal-form>
+</div>

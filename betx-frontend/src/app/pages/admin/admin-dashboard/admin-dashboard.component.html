@@ -1,0 +1,18 @@
+<div class="admin-container">
+    <div class="header">
+        <h1>Tableau de Bord Administrateur ⚙️</h1>
+        <p *ngIf="adminUser">Bienvenue, Admin **{{ adminUser.lastname }}** ({{ adminUser.email }})</p>
+        <button (click)="onLogout()" class="btn btn-danger">Déconnexion</button>
+    </div>
+
+    <hr>
+
+    <div class="stats-grid">
+        <h3>Statistiques Générales (TODO)</h3>
+    </div>
+    
+    <hr>
+
+    <h2>Transactions en Attente (Action Requise)</h2>
+    <app-admin-transaction-list></app-admin-transaction-list>
+</div>

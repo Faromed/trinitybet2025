@@ -1,0 +1,40 @@
+<div class="transaction-history">
+
+  <div *ngIf="loading" class="text-center">Chargement des transactions...</div>
+  <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+  <div *ngIf="!loading && transactions.length === 0" class="alert alert-info">
+    Aucune transaction trouvée pour l'instant.
+  </div>
+
+  <ul *ngIf="transactions.length > 0" class="transaction-list">
+    <li *ngFor="let transaction of transactions" class="transaction-item">
+      
+      <div class="transaction-info">
+        <span 
+          class="transaction-type" 
+          [ngClass]="{'deposit': transaction.type === 'deposit', 'withdrawal': transaction.type === 'withdrawal'}">
+          {{ transaction.type === 'deposit' ? 'DÉPÔT' : 'RETRAIT' }}
+        </span>
+        
+        <span class="transaction-amount">
+          {{ transaction.amount | currency: 'XOF':'symbol':'1.2-2':'fr' }}
+        </span>
+      </div>
+      
+      <div class="transaction-details">
+        <span class="status-badge" [ngClass]="'status-' + transaction.status">
+          {{ transaction.status | uppercase }}
+        </span>
+        <span class="date-time">
+          {{ transaction.created_at | date: 'dd/MM/yyyy HH:mm' }}
+        </span>
+      </div>
+
+    </li>
+  </ul>
+  
+  <div *ngIf="limit && !showAll && transactions.length === limit" class="text-center mt-2">
+    <a routerLink="/transactions" class="link-more">Voir tout l'historique</a>
+  </div>
+</div>

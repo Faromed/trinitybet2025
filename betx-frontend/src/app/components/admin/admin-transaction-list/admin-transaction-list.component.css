@@ -1,0 +1,121 @@
+/* src/app/components/admin/admin-transaction-list/admin-transaction-list.component.css */
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    border-radius: var(--border-radius);
+    overflow: hidden; /* Pour que le border-radius fonctionne sur les coins */
+}
+
+.admin-table th, .admin-table td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+    font-size: 0.9em;
+}
+
+.admin-table th {
+    background-color: #e9ecef;
+    font-weight: 600;
+    color: #495057;
+    text-transform: uppercase;
+}
+
+/* Couleurs pour les types de transactions dans le tableau */
+.row-deposit {
+    background-color: #f6fff7; /* Vert très clair */
+}
+
+.row-withdrawal {
+    background-color: #fff6f6; /* Rouge très clair */
+}
+
+.type-deposit {
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.type-withdrawal {
+    color: var(--danger-color);
+    font-weight: bold;
+}
+
+.actions {
+    min-width: 180px;
+    white-space: nowrap; /* Empêche les boutons de passer à la ligne */
+}
+
+.btn-approve, .btn-reject {
+    padding: 8px 12px;
+    margin-left: 5px;
+    font-size: 0.8em;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: opacity 0.2s;
+}
+
+.btn-approve {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-reject {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+
+/* --- Responsive Mobile (Empilement des cellules) --- */
+@media (max-width: 600px) {
+    .admin-table {
+        border: 1px solid #dee2e6;
+    }
+    .admin-table thead {
+        display: none; /* Cache les en-têtes de colonnes sur mobile */
+    }
+
+    .admin-table, .admin-table tbody, .admin-table tr, .admin-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .admin-table tr {
+        margin-bottom: 15px;
+        border: 1px solid #dee2e6;
+        border-radius: var(--border-radius);
+    }
+    
+    .admin-table td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+        border: none;
+        border-bottom: 1px dotted #dee2e6;
+    }
+
+    /* Affichage du libellé de la colonne en pseudo-élément */
+    .admin-table td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: 600;
+        color: #495057;
+    }
+    
+    .admin-table td:nth-of-type(1)::before { content: "ID Trx"; }
+    .admin-table td:nth-of-type(2)::before { content: "Type"; }
+    .admin-table td:nth-of-type(3)::before { content: "Montant"; }
+    .admin-table td:nth-of-type(4)::before { content: "Utilisateur"; }
+    .admin-table td:nth-of-type(5)::before { content: "Date"; }
+    .admin-table td:nth-of-type(6)::before { content: "Actions"; }
+
+    .actions {
+        text-align: center;
+        margin-top: 10px;
+    }
+}

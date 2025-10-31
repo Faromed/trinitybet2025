@@ -1,0 +1,25 @@
+<div class="modal-content">
+  <h3>Demande de Retrait</h3>
+  
+  <form [formGroup]="withdrawalForm" (ngSubmit)="onSubmit()">
+    
+    <div class="form-group">
+      <label for="amount">Montant à retirer (XOF):</label>
+      <input type="number" id="amount" formControlName="amount" class="form-control">
+    </div>
+    
+    <div class="form-group">
+      <label for="withdrawal_code">Code de retrait 1Xbet:</label>
+      <input type="text" id="withdrawal_code" formControlName="withdrawal_code" class="form-control" placeholder="Code unique généré par 1Xbet">
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+
+    <button type="submit" [disabled]="withdrawalForm.invalid || loading" class="btn btn-primary">
+      <span *ngIf="!loading">Soumettre la Demande</span>
+      <span *ngIf="loading">Soumission...</span>
+    </button>
+    <button type="button" (click)="close.emit()" class="btn btn-light">Annuler</button>
+  </form>
+</div>

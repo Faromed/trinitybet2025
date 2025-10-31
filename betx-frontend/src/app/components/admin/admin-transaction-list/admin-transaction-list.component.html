@@ -1,0 +1,41 @@
+<div  iv class="admin-transaction-list-wrapper">
+
+    <div *ngIf="loading" class="text-center">Chargement des transactions en attente...</div>
+    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+    <div *ngIf="!loading && !errorMessage && pendingTransactions.length === 0" class="alert alert-success">
+        🎉 Aucune transaction en attente pour le moment. Tout est à jour !
+    </div>  
+
+    <table *ngIf="pendingTransactions.length > 0 && !loading" class="admin-table">
+        <thead>
+            <tr>
+                <th>ID Trx</th>
+                <th>Type</th>
+                <th>Montant</th>
+                <th>Utilisateur (ID Xbet)</th>
+                <th>Date de Demande</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let transaction of pendingTransactions" 
+                [ngClass]="{'row-deposit': transaction.type === 'deposit', 'row-withdrawal': transaction.type === 'withdrawal'}">
+                
+                <td data-label="ID Trx">{{ transaction.id }}</td>
+                <td data-label="Type" class="type-{{ transaction.type }}">{{ transaction.type | uppercase }}</td>
+                <td data-label="Montant">{{ transaction.amount | currency: 'XOF':'symbol':'1.2-2':'fr' }}</td>
+                <td data-label="Utilisateur">
+                    <small>ID: **{{ transaction.user.xbet_id }}**</small> <br>
+                    <small>({{ transaction.user.email }})</small>
+                </td>
+                <td data-label="Date de Demande">{{ transaction.created_at | date: 'dd/MM/yyyy HH:mm' }}</td>
+                
+                <td data-label="Actions" class="actions">
+                    <button (click)="onApprove(transaction)" class="btn btn-approve">✅ Approuver</button>
+                    <button (click)="onReject(transaction)" class="btn btn-reject">❌ Rejeter</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
